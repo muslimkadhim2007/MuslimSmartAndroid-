@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d2137">
+<title>مسلم الذكي — شامل</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"مسلم الذكي","short_name":"مسلم","start_url":".","display":"standalone","background_color":"#0b1a2e","theme_color":"#0d2137"}'>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<style>
+:root{--bg1:#0b1a2e;--bg2:#112240;--bg3:#1a2f4a;--panel:#0d2137;--panel2:#091a2e;--panel3:#0a1628;--border:#1e3a5f;--text:#e2e8f0;--dim:#6b8db5;--mid:#8ba3c7;--accent:#3b82f6;--accent2:#2563eb;--soft:#a0c4ff;--c1:#0d2744;--c2:#0a1f38;--ab1:#2a1a0a;--ab2:#3a2010;--abr:#5a3a1a;--atx:#ffb74d;--green:#22c55e;--red:#ef4444;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+body.light{--bg1:#e8f0fb;--bg2:#d6e4f7;--bg3:#c9dcf2;--panel:#fff;--panel2:#f4f8fd;--panel3:#eef4fb;--border:#c5d6ea;--text:#1a2f4a;--dim:#5a7a9a;--mid:#4a6a8a;--accent:#2563eb;--accent2:#1d4ed8;--soft:#1e40af;--c1:#eef4fb;--c2:#e0ebf8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2),var(--bg3));min-height:100vh;color:var(--text);padding:calc(10px + var(--st)) 10px calc(95px + var(--sb));font-size:16px;-webkit-text-size-adjust:100%;transition:background .4s,color .3s}
+.wrap{max-width:700px;margin:0 auto}
+.header{text-align:center;margin-bottom:12px;position:relative}
+h1{font-size:1.3rem;margin-bottom:3px}
+.sub{font-size:.7rem;color:var(--dim)}
+.top{position:absolute;top:0;left:0;display:flex;gap:5px}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);margin-bottom:12px}
+.mic-warn{display:none;background:linear-gradient(135deg,#7f1d1d,#991b1b);color:#fff;padding:12px;border-radius:12px;margin-bottom:10px;font-size:.78rem;line-height:1.6}
+.mic-warn.show{display:block}
+.mic-warn b{display:block;margin-bottom:4px;font-size:.85rem}
+.mic-warn code{background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;font-size:.72rem}
+.mic-wrap{text-align:center;margin-bottom:10px}
+.mic-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:30px;border:2px solid var(--border);background:var(--panel2);color:var(--dim);font-size:.9rem;font-weight:600;cursor:pointer;min-height:48px;font-family:inherit}
+.mic-btn:active{transform:scale(.97)}
+.mic-btn .mi{font-size:1.25rem}
+.mic-btn.req{background:rgba(234,179,8,.15);border-color:#eab308;color:#eab308;animation:mp 1.5s infinite}
+.mic-btn.on{background:rgba(34,197,94,.15);border-color:var(--green);color:var(--green);animation:mpg 1.5s infinite}
+.mic-btn.off{background:rgba(239,68,68,.15);border-color:var(--red);color:var(--red)}
+@keyframes mpg{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.4)}50%{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
+@keyframes mp{0%,100%{box-shadow:0 0 0 0 rgba(234,179,8,.4)}50%{box-shadow:0 0 0 10px rgba(234,179,8,0)}}
+.call{text-align:center;margin-bottom:12px}
+.call-btn{width:88px;height:88px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-size:2rem;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(34,197,94,.4)}
+.call-btn:active{transform:scale(.95)}
+.call-btn.on{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 10px 30px rgba(239,68,68,.5);animation:cp 1.5s infinite}
+@keyframes cp{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}70%{box-shadow:0 0 0 20px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.call-lbl{font-size:.75rem;color:var(--dim);margin-top:6px;height:18px}
+.call-st{font-size:.82rem;color:var(--accent);margin-top:4px;min-height:20px;font-weight:600}
+.wave{display:none;justify-content:center;align-items:center;gap:4px;height:34px;margin-top:8px}
+.wave.show{display:flex}
+.wave span{width:4px;background:var(--accent);border-radius:2px;height:8px;animation:wa 1s infinite ease-in-out}
+.wave span:nth-child(2){animation-delay:.1s}.wave span:nth-child(3){animation-delay:.2s}.wave span:nth-child(4){animation-delay:.3s}
+.wave span:nth-child(5){animation-delay:.4s}.wave span:nth-child(6){animation-delay:.5s}.wave span:nth-child(7){animation-delay:.6s}.wave span:nth-child(8){animation-delay:.7s}
+@keyframes wa{0%,100%{height:8px}50%{height:26px}}
+.wave.listen span{background:var(--green)}
+.wave.speak span{background:var(--accent);cursor:pointer}
+.wave.think span{background:#eab308}
+.interrupt-hint{font-size:.68rem;color:var(--dim);margin-top:4px;display:none}
+.interrupt-hint.show{display:block}
+.log{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:10px;max-height:180px;overflow-y:auto;margin-top:10px;display:none;flex-direction:column;gap:6px}
+.log.show{display:flex}
+.vm{padding:7px 11px;border-radius:10px;font-size:.78rem;line-height:1.6;max-width:90%}
+.vm.you{align-self:flex-start;background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.3)}
+.vm.ai{align-self:flex-end;background:rgba(59,130,246,.15);color:var(--soft);border:1px solid rgba(59,130,246,.3)}
+.vm.sys{align-self:center;background:transparent;color:var(--dim);font-size:.68rem;text-align:center}
+.srow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center;justify-content:center}
+.srow label{font-size:.7rem;color:var(--dim)}
+select{padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:.84rem;outline:none;cursor:pointer;min-height:42px;font-family:inherit}
+.srch{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+input[type=text],input[type=number]{flex:1;min-width:110px;padding:13px;border-radius:12px;border:2px solid var(--border);background:var(--panel2);color:var(--text);font-size:16px;outline:none;font-family:inherit}
+input[type=text]:focus,input[type=number]:focus{border-color:var(--accent)}
+input::placeholder{color:var(--dim)}
+.btn{padding:13px 18px;border:none;border-radius:12px;cursor:pointer;background:var(--accent);color:#fff;font-weight:600;font-size:.88rem;min-height:46px;font-family:inherit;white-space:nowrap}
+.btn:active{background:var(--accent2)}
+.btn:disabled{background:#4a5a6a;cursor:not-allowed}
+.btn.g{background:var(--panel2);border:1px solid var(--border);color:var(--mid)}
+.status{text-align:center;padding:6px;font-size:.8rem;color:var(--dim);min-height:34px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;line-height:1.6}
+.status.err{color:var(--red)}
+.status.ok{color:var(--green)}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.chip{padding:5px 10px;border-radius:15px;border:1px solid var(--border);background:var(--panel2);color:var(--mid);font-size:.7rem;cursor:pointer;display:inline-flex;align-items:center;gap:3px;min-height:30px}
+.chip.fav{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip .x{font-size:.6rem;opacity:.7}
+.weather{display:none;background:linear-gradient(145deg,var(--c2),var(--c1));border:1px solid var(--border);border-radius:16px;padding:15px;margin-top:8px}
+.weather.show{display:block}
+.wt{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.wtemp{font-size:2.4rem;font-weight:700;line-height:1}
+.wtemp span{font-size:.9rem;color:var(--dim);font-weight:400}
+.wcond{font-size:.9rem;color:var(--soft);text-align:left;max-width:50%}
+.wcity{font-size:.85rem;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.wcity small{font-size:.66rem;color:var(--dim)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gitem{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:10px}
+.gitem .l{font-size:.64rem;color:var(--dim);margin-bottom:3px}
+.gitem .v{font-size:1.1rem;font-weight:700}
+.gitem .v small{font-size:.7rem;color:var(--mid);font-weight:400}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;display:none}
+.extra.show{display:grid}
+.exi{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;font-size:.72rem}
+.exi .k{color:var(--dim)}
+.exi .v{font-weight:600}
+.aqi-b{padding:2px 7px;border-radius:7px;font-size:.62rem;font-weight:700;color:#fff}
+.fc{display:none;margin-top:12px}
+.fc.show{display:block}
+.fc-t{font-size:.76rem;color:var(--mid);margin-bottom:6px;font-weight:600}
+.fc-l{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.fc-d{min-width:70px;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:8px 6px;text-align:center;flex-shrink:0}
+.fc-d .n{font-size:.62rem;color:var(--dim);margin-bottom:3px}
+.fc-d .i{font-size:1.1rem;margin-bottom:2px}
+.fc-d .mx{font-size:.8rem;font-weight:700}
+.fc-d .mn{font-size:.64rem;color:var(--dim)}
+.ai{display:none;background:var(--panel3);border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:10px}
+.ai.show{display:block}
+.ai-l{font-size:.68rem;color:var(--accent);font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.ai-l button{background:transparent;border:1px solid var(--border);color:var(--dim);padding:4px 8px;border-radius:6px;font-size:.6rem;cursor:pointer;min-height:26px}
+.ai-t{font-size:.82rem;line-height:1.8;white-space:pre-wrap}
+.alert{display:none;background:linear-gradient(135deg,var(--ab1),var(--ab2));border:1px solid var(--abr);border-radius:10px;padding:10px;margin-top:10px;font-size:.76rem;color:var(--atx);line-height:1.7}
+.alert.show{display:block}
+.actions{display:none;gap:6px;margin-top:10px;flex-wrap:wrap}
+.actions.show{display:flex}
+.act{background:var(--panel2);border:1px solid var(--border);color:var(--mid);padding:8px 12px;border-radius:8px;font-size:.72rem;cursor:pointer;min-height:36px}
+.imgsec{display:none;margin-top:12px;background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:14px}
+.imgsec.show{display:block}
+.imgsec h3{font-size:.85rem;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.ipr{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.ipr input{flex:1;min-width:120px}
+.ist{font-size:.74rem;color:var(--dim);text-align:center;margin-top:6px;min-height:20px}
+.ires{text-align:center;margin-top:10px;display:none}
+.ires.show{display:block}
+.ires img{max-width:100%;border-radius:12px;border:1px solid var(--border);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.iact{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.gallery{margin-top:12px;display:none}
+.gallery.show{display:block}
+.gallery h4{font-size:.74rem;color:var(--dim);margin-bottom:8px}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px}
+.gal-item{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--border);cursor:pointer;aspect-ratio:1}
+.gal-item img{width:100%;height:100%;object-fit:cover}
+.gal-item .del{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.7);color:#fff;border:none;width:22px;height:22px;border-radius:50%;font-size:.7rem;cursor:pointer}
+.chat{margin-top:14px}
+.chat-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.chat-h h2{font-size:.85rem}
+.chat-h .tools{display:flex;gap:4px}
+.chat-h .tools button{background:transparent;border:1px solid var(--border);color:var(--dim);padding:5px 9px;border-radius:6px;font-size:.64rem;cursor:pointer;min-height:30px}
+.chat-w{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:10px;height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;scroll-behavior:smooth}
+.chat-w::-webkit-scrollbar{width:5px}
+.chat-w::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.msg{max-width:85%;padding:8px 11px;border-radius:12px;font-size:.8rem;line-height:1.7;white-space:pre-wrap;word-wrap:break-word}
+.msg.u{align-self:flex-start;background:var(--accent);color:#fff;border-bottom-right-radius:3px}
+.msg.a{align-self:flex-end;background:var(--panel);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:3px}
+.msg.s{align-self:center;background:transparent;color:var(--dim);font-size:.68rem;text-align:center}
+.typing{display:inline-flex;gap:3px}
+.typing span{width:5px;height:5px;border-radius:50%;background:var(--dim);animation:bnc 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bnc{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.chat-i{display:flex;gap:6px;margin-top:8px}
+.chat-i input{flex:1;padding:11px;font-size:16px}
+.chat-i .btn{padding:11px 15px;font-size:.82rem}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;align-items:center;justify-content:center;padding:14px}
+.modal.show{display:flex}
+.mbox{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto}
+.mbox h3{font-size:.92rem;margin-bottom:10px}
+.mbox p{font-size:.76rem;color:var(--dim);line-height:1.7;margin-bottom:8px}
+.mbox a{color:var(--accent)}
+.mbox input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:16px;margin-bottom:8px;font-family:inherit}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.mact .btn{min-height:42px}
+.settings-group{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.settings-group:last-child{border:none;margin:0;padding:0}
+.settings-group label{display:block;font-size:.74rem;color:var(--dim);margin-bottom:6px}
+.settings-group select,.settings-group input{width:100%}
+.banner{display:none;position:fixed;top:0;left:0;right:0;z-index:900;background:linear-gradient(135deg,#7f1d1d,#991b1b);color:#fff;padding:10px 14px;font-size:.76rem;text-align:center;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.banner.show{display:flex}
+.banner button{background:#fff;color:#7f1d1d;border:none;padding:6px 12px;border-radius:6px;font-size:.72rem;font-weight:700;cursor:pointer;min-height:32px}
+.mbar{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--border);padding:6px 6px calc(6px + var(--sb));z-index:800;justify-content:space-around;align-items:center;box-shadow:0 -5px 20px rgba(0,0,0,.3)}
+.mbar button{background:transparent;border:none;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.56rem;cursor:pointer;padding:5px 3px;border-radius:10px;min-width:42px;font-family:inherit}
+.mbar button .bi{font-size:1.1rem}
+.mbar button:active{background:var(--panel2)}
+.mbar button.on{color:var(--accent)}
+.toast{position:fixed;bottom:calc(100px + var(--sb));left:50%;transform:translateX(-50%) translateY(100px);background:var(--panel);color:var(--text);padding:10px 18px;border-radius:20px;border:1px solid var(--border);font-size:.82rem;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transition:all .3s;z-index:900;pointer-events:none;max-width:90%}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.ih{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ih h3{font-size:.9rem;display:flex;align-items:center;gap:6px}
+.hijri{text-align:center;font-size:.85rem;color:var(--soft);padding:8px;background:var(--panel2);border-radius:10px;margin-bottom:10px;font-weight:600}
+.pt-title,.qibla-title{font-size:.75rem;color:var(--mid);margin:8px 0 6px;font-weight:600}
+.pt-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pt-item{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;font-size:.78rem}
+.pt-name{color:var(--mid)}
+.pt-time{color:var(--text);font-weight:700;font-family:'Courier New',monospace}
+.next-prayer{background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);border-radius:10px;padding:8px 12px;margin-top:8px;text-align:center;font-size:.82rem;color:var(--soft);font-weight:600}
+.qibla{display:flex;align-items:center;gap:12px;margin-top:8px}
+.qibla-compass{width:70px;height:70px;border-radius:50%;background:var(--panel2);border:2px solid var(--border);position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.qibla-compass::before{content:'N';position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:.6rem;color:var(--dim);font-weight:700}
+.qibla-needle{font-size:1.8rem;transition:transform .6s ease-out}
+.qibla-deg{font-size:.85rem;color:var(--mid);font-weight:600}
+.adhkar-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.adhkar-tab{background:var(--panel2);border:1px solid var(--border);color:var(--mid);padding:6px 10px;border-radius:16px;font-size:.72rem;cursor:pointer;font-family:inherit;min-height:32px}
+.adhkar-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.adhkar-display{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;font-size:1.25rem;color:var(--soft);font-weight:700;margin-bottom:10px;line-height:1.6}
+.adhkar-counter{text-align:center;font-size:.85rem;color:var(--dim);margin-bottom:10px}
+.notes{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:16px;font-family:inherit;resize:vertical;min-height:100px;outline:none}
+.notes:focus{border-color:var(--accent)}
+.notes-info{font-size:.68rem;color:var(--dim);margin-top:6px;text-align:center}
+.zakat-row{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.zakat-row label{font-size:.72rem;color:var(--dim)}
+.zakat-row input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:16px;font-family:inherit;outline:none}
+.zakat-result{margin-top:12px}
+.zr-row{padding:8px 12px;font-size:.82rem;color:var(--mid);border-radius:8px;background:var(--panel2);margin-bottom:6px;text-align:center}
+.zr-main{background:rgba(34,197,94,.15);color:var(--green);font-weight:700;font-size:.95rem}
+.quran-select select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:.85rem;font-family:inherit}
+.quran-status{font-size:.76rem;color:var(--dim);text-align:center;margin:8px 0}
+.quran-ayahs{max-height:300px;overflow-y:auto;background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:12px}
+.quran-ayahs::-webkit-scrollbar{width:5px}
+.quran-ayahs::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.ayah{padding:10px 12px;border-bottom:1px solid var(--border);font-size:1.05rem;line-height:2;color:var(--soft);text-align:center}
+.ayah:last-child{border-bottom:none}
+.ayah-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:.7rem;font-weight:700;margin-left:6px;vertical-align:middle}
+.hadith-text{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:1rem;line-height:2;color:var(--soft);text-align:center;min-height:80px;display:flex;align-items:center;justify-content:center}
+.hadith-meta{font-size:.72rem;color:var(--dim);text-align:center;margin-top:8px}
+.curr-status{font-size:.76rem;color:var(--dim);text-align:center;margin-bottom:8px}
+.curr-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.curr-item{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+.curr-code{color:var(--mid);font-weight:600}
+.curr-val{color:var(--text);font-weight:700;font-family:'Courier New',monospace}
+.tv-player-wrap{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9;margin-bottom:10px}
+.tv-player{width:100%;height:100%;display:block;background:#000}
+.tv-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.65);color:#fff;font-size:.85rem;pointer-events:none;text-align:center;padding:16px;transition:opacity .3s}
+.tv-overlay.hide{display:none}
+.tv-channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;max-height:220px;overflow-y:auto;padding:4px}
+.tv-channels::-webkit-scrollbar{width:5px}
+.tv-channels::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.tv-ch{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:.74rem;color:var(--mid);cursor:pointer;display:flex;align-items:center;gap:6px;min-height:40px;text-align:right;font-family:inherit}
+.tv-ch:hover{background:var(--c1);color:var(--text)}
+.tv-ch.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tv-ch .flag{font-size:1rem;flex-shrink:0}
+.tv-status{font-size:.74rem;color:var(--dim);text-align:center;margin-top:8px;min-height:20px}
+.browser-bar{display:flex;gap:4px;margin-bottom:8px}
+.browser-bar input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:14px;font-family:inherit;outline:none;min-width:0}
+.browser-bar input:focus{border-color:var(--accent)}
+.browser-nav{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--mid);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:inherit}
+.browser-nav:hover{background:var(--c1);color:var(--text)}
+.browser-quick{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.bq-btn{background:var(--panel2);border:1px solid var(--border);color:var(--mid);padding:6px 10px;border-radius:14px;font-size:.7rem;cursor:pointer;font-family:inherit;min-height:30px;white-space:nowrap}
+.bq-btn:hover{background:var(--c1);color:var(--text)}
+.browser-view{position:relative;background:var(--panel2);border:1px solid var(--border);border-radius:12px;overflow:hidden;height:400px}
+.browser-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;pointer-events:none}
+.browser-empty.hide{display:none}
+.browser-frame{width:100%;height:100%;border:none;background:#fff;display:block}
+.browser-frame.hide{display:none}
+.browser-status{font-size:.72rem;color:var(--dim);text-align:center;margin-top:8px;min-height:18px}
+@media(max-width:480px){
+  body{padding-left:8px;padding-right:8px}
+  .card{padding:12px;border-radius:14px}
+  .grid,.extra,.curr-grid{grid-template-columns:1fr}
+  .srow{flex-direction:column;align-items:stretch}
+  .srow select{width:100%}
+  .srch{flex-direction:column}
+  .srch input,.srch button{width:100%}
+  .ipr{flex-direction:column}
+  .ipr input,.ipr button{width:100%}
+  .mbar{display:flex}
+  .chat-w{height:200px}
+  .browser-view{height:340px}
+  .browser-bar input{font-size:16px}
+}
+@media(max-width:360px){
+  h1{font-size:1.1rem}
+  .call-btn{width:76px;height:76px;font-size:1.7rem}
+  .wtemp{font-size:2.1rem}
+}
+</style>
+</head>
+<body>
+
+<div class="banner" id="banner">
+  <span>⚠️ أدخل مفتاح OpenRouter</span>
+  <button onclick="openSettings()">إدخال</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="wrap">
+  <div class="header">
+    <div class="top">
+      <button class="ib" id="themeBtn" onclick="cycleTheme()">🌙</button>
+      <button class="ib" onclick="openSettings()" title="الإعدادات">⚙️</button>
+    </div>
+    <h1>🌤️ مسلم الذكي</h1>
+    <p class="sub">شامل · صوت لا نهائي · صور · إسلاميات · قرآن · تلفزيون · متصفح</p>
+  </div>
+
+  <div class="mic-warn" id="micWarn">
+    <b>⚠️ الميكروفون لن يعمل بهذه الطريقة</b>
+    أنت تفتح الموقع بدون HTTPS. المتصفح يمنع الميكروفون في الروابط غير الآمنة.<br>
+    <b>الحل:</b> ارفع الملف على Netlify Drop أو GitHub Pages، ثم افتح رابط <code>https://</code>.
+  </div>
+
+  <div class="mic-wrap">
+    <button class="mic-btn" id="micBtn" onclick="toggleMic()">
+      <span class="mi" id="micIcon">🎤</span>
+      <span id="micLabel">الميكروفون متوقف — اضغط للتفعيل</span>
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="call">
+      <button class="call-btn" id="callBtn" onclick="toggleCall()">📞</button>
+      <div class="call-lbl" id="callLabel">اضغط لبدء المكالمة</div>
+      <div class="call-st" id="callStatus"></div>
+      <div class="wave" id="wave" onclick="interruptSpeech()">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="interrupt-hint" id="interruptHint">👆 اضغط الموجة لمقاطعة الصوت</div>
+    </div>
+    <div class="log" id="voiceLog"></div>
+    <div style="text-align:center;margin-top:10px">
+      <button class="btn g" onclick="testVoice()" style="font-size:.76rem;padding:10px 16px">🔊 اختبار الصوت</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="srch">
+      <input type="text" id="cityInput" placeholder="أدخل المدينة..." value="الرياض">
+      <button class="btn g" onclick="useLocation()">📍</button>
+      <button class="btn" id="searchBtn" onclick="askAI()">اسأل</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="status" id="status">أدخل مدينة ثم اضغط اسأل</div>
+    <div class="weather" id="weatherCard">
+      <div class="wt">
+        <div class="wtemp" id="tempBig">--<span>°C</span></div>
+        <div class="wcond" id="condText">--</div>
+      </div>
+      <div class="wcity"><span id="locName">--</span><small id="updatedAt"></small></div>
+      <div class="grid">
+        <div class="gitem"><div class="l">💧 رطوبة</div><div class="v" id="humidity">--</div></div>
+        <div class="gitem"><div class="l">💨 رياح</div><div class="v" id="wind">--</div></div>
+        <div class="gitem"><div class="l">🌡️ إحساس</div><div class="v" id="feels">--</div></div>
+        <div class="gitem"><div class="l">☁️ حالة</div><div class="v" id="condShort" style="font-size:.85rem">--</div></div>
+      </div>
+    </div>
+    <div class="extra" id="extraGrid">
+      <div class="exi"><span class="k">🌅 شروق</span><span class="v" id="sunriseV">--</span></div>
+      <div class="exi"><span class="k">🌇 غروب</span><span class="v" id="sunsetV">--</span></div>
+      <div class="exi"><span class="k">☀️ UV</span><span class="v" id="uvV">--</span></div>
+      <div class="exi"><span class="k">🫁 AQI</span><span class="v" id="aqiV">--</span></div>
+    </div>
+    <div class="fc" id="forecastSection">
+      <div class="fc-t">📅 توقعات 7 أيام</div>
+      <div class="fc-l" id="forecastList"></div>
+    </div>
+    <div class="ai" id="aiBox">
+      <div class="ai-l"><span>🤖 تحليل AI</span><button onclick="regen()">🔄</button></div>
+      <div class="ai-t" id="aiText"></div>
+    </div>
+    <div class="alert" id="alertBox"></div>
+    <div class="actions" id="actionRow">
+      <button class="act" onclick="shareIt()">📤 مشاركة</button>
+      <button class="act" onclick="speakIt()">🔊 نطق</button>
+      <button class="act" onclick="toggleImageSection()">🖼️ صورة</button>
+    </div>
+    <div class="imgsec" id="imageSection">
+      <h3>🖼️ إنشاء صورة</h3>
+      <div class="ipr">
+        <input type="text" id="imagePrompt" placeholder="صف الصورة...">
+        <button class="btn" id="genImageBtn" onclick="generateImage()">إنشاء</button>
+      </div>
+      <div class="ist" id="imageStatus"></div>
+      <div class="ires" id="imageResult">
+        <img id="generatedImg" alt="صورة">
+        <div class="iact">
+          <a id="downloadImgLink" class="btn g" download="muslim-ai.png" style="text-decoration:none;display:inline-block;padding:10px 16px;font-size:.76rem">💾 حفظ</a>
+          <button class="btn g" onclick="toggleImageSection()" style="font-size:.76rem">إغلاق</button>
+        </div>
+      </div>
+      <div class="gallery" id="gallery">
+        <h4>📸 الصور السابقة</h4>
+        <div class="gal-grid" id="galGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ih">
+      <h3>🌐 متصفح مدمج</h3>
+      <button class="act" onclick="openInNewTab()">↗️ خارجياً</button>
+    </div>
+    <div class="browser-bar">
+      <button class="browser-nav" onclick="browserBack()" title="رجوع">◀️</button>
+      <input type="text" id="browserUrl" placeholder="اكتب عنوان موقع أو ابحث..." autocomplete="off">
+      <button class="browser-nav" onclick="browserGo()" title="اذهب">➡️</button>
+      <button class="browser-nav" onclick="browserReload()" title="تحديث">🔄</button>
+    </div>
+    <div class="browser-quick">
+      <button class="bq-btn" onclick="browserOpen('https://ar.wikipedia.org')">📚 ويكيبيديا</button>
+      <button class="bq-btn" onclick="browserOpen('https://html.duckduckgo.com/html/?q=')">🔍 بحث</button>
+      <button class="bq-btn" onclick="browserOpen('https://quran.com')">📖 Quran</button>
+      <button class="bq-btn" onclick="browserOpen('https://sunnah.com')">📜 Sunnah</button>
+      <button class="bq-btn" onclick="browserOpen('https://www.openstreetmap.org')">🗺️ خرائط</button>
+    </div>
+    <div class="browser-view">
+      <div class="browser-empty" id="browserEmpty">
+        <div style="font-size:2.5rem;margin-bottom:8px">🌐</div>
+        <div style="font-size:.85rem;color:var(--dim)">اكتب عنوان موقع أو استخدم الاختصارات</div>
+        <div style="font-size:.7rem;color:var(--dim);margin-top:8px;line-height:1.6">⚠️ بعض المواقع الكبرى تمنع التضمين — استخدم "↗️ خارجياً"</div>
+      </div>
+      <iframe id="browserFrame" class="browser-frame" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals" referrerpolicy="no-referrer"></iframe>
+    </div>
+    <div class="browser-status" id="browserStatus"></div>
+  </div>
+
+  <div class="card">
+    <div class="ih">
+      <h3>🕌 إسلاميات</h3>
+      <button class="act" onclick="loadIslamic()">🔄 تحديث</button>
+    </div>
+    <div class="hijri" id="hijri">⏳ جاري التحميل...</div>
+    <div class="pt-title">🕐 مواقيت الصلاة</div>
+    <div class="pt-grid" id="ptGrid"></div>
+    <div class="next-prayer" id="nextPrayer">--</div>
+    <div class="qibla-title">🕋 اتجاه القبلة</div>
+    <div class="qibla">
+      <div class="qibla-compass"><div class="qibla-needle" id="qiblaNeedle">🕋</div></div>
+      <div class="qibla-deg" id="qiblaDeg">--°</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ih"><h3>📿 أذكار</h3></div>
+    <div class="adhkar-tabs" id="adhkarTabs"></div>
+    <div class="adhkar-display" id="adhkarDisplay">--</div>
+    <div class="adhkar-counter" id="adhkarCount">0 / 33</div>
+    <div style="display:flex;gap:6px">
+      <button class="btn" onclick="tapDhikr()" style="flex:1">📿 اذكر</button>
+      <button class="btn g" onclick="resetDhikr()">🔄</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ih">
+      <h3>📖 القرآن الكريم</h3>
+      <button class="act" onclick="loadSurah()">🔄</button>
+    </div>
+    <div class="quran-select">
+      <select id="surahSelect" onchange="loadSurah()">
+        <option value="1">1. الفاتحة</option>
+      </select>
+    </div>
+    <div class="quran-status" id="quranStatus">⏳ اختر سورة</div>
+    <div class="quran-ayahs" id="quranAyahs"></div>
+    <button class="btn g" id="quranPlayBtn" onclick="playSurahAudio()" style="width:100%;margin-top:8px;display:none">▶️ تشغيل التلاوة</button>
+  </div>
+
+  <div class="card">
+    <div class="ih">
+      <h3>📺 تلفزيون مباشر</h3>
+      <button class="act" onclick="loadChannels()">🔄 تحديث</button>
+    </div>
+    <div class="tv-player-wrap">
+      <video id="tvPlayer" class="tv-player" controls playsinline></video>
+      <div class="tv-overlay" id="tvOverlay">اختر قناة لبدء المشاهدة</div>
+    </div>
+    <div class="tv-channels" id="tvChannels"></div>
+    <div class="tv-status" id="tvStatus">⏳ جاري تحميل القنوات...</div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+      <div style="font-size:.78rem;color:var(--mid);margin-bottom:8px;font-weight:600">🌍 قنوات شاملة (M3U8)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <button class="btn g" onclick="loadM3U('https://iptv-org.github.io/iptv/languages/ara.m3u')">📥 العربية (416)</button>
+        <button class="btn g" onclick="loadM3U('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8')">📥 العالمية (1500+)</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <input type="text" id="m3uUrlInput" placeholder="رابط M3U8..." style="flex:1">
+        <button class="btn" onclick="loadM3UCustom()">تحميل</button>
+      </div>
+      <div style="margin-bottom:8px">
+        <input type="text" id="m3uSearch" placeholder="🔍 ابحث..." oninput="filterM3U()" style="width:100%">
+      </div>
+      <div class="tv-status" id="m3uStatus">اختر مصدراً</div>
+      <div class="tv-channels" id="m3uChannels" style="max-height:260px"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ih">
+      <h3>📜 حديث اليوم</h3>
+      <button class="act" onclick="loadHadith()">🔄 حديث آخر</button>
+    </div>
+    <div class="hadith-text" id="hadithText">⏳ جاري التحميل...</div>
+    <div class="hadith-meta" id="hadithMeta"></div>
+  </div>
+
+  <div class="card">
+    <div class="ih">
+      <h3>💱 أسعار العملات</h3>
+      <button class="act" onclick="loadCurrency()">🔄 تحديث</button>
+    </div>
+    <div class="curr-status" id="currStatus">⏳ جاري التحميل...</div>
+    <div class="curr-grid" id="currGrid"></div>
+  </div>
+
+  <div class="card">
+    <div class="ih"><h3>📝 ملاحظات</h3></div>
+    <textarea class="notes" id="notes" placeholder="اكتب ملاحظاتك..." rows="4"></textarea>
+    <div class="notes-info" id="notesInfo">💾 تُحفظ تلقائياً</div>
+  </div>
+
+  <div class="card">
+    <div class="ih"><h3>💰 حاسبة الزكاة</h3></div>
+    <div class="zakat-row"><label>💵 المال النقدي (ريال)</label><input type="number" id="zakatMoney" placeholder="0"></div>
+    <div class="zakat-row"><label>🥇 وزن الذهب (جرام)</label><input type="number" id="zakatGold" placeholder="0"></div>
+    <div class="zakat-row"><label>💰 سعر جرام الذهب (ريال)</label><input type="number" id="zakatGoldPrice" placeholder="0"></div>
+    <button class="btn" onclick="calcZakat()" style="width:100%">احسب الزكاة</button>
+    <div class="zakat-result" id="zakatResult"></div>
+  </div>
+
+  <div class="card chat">
+    <div class="chat-h">
+      <h2>💬 محادثة</h2>
+      <div class="tools">
+        <button onclick="exportChat()">💾</button>
+        <button onclick="clearChat()">🗑️</button>
+      </div>
+    </div>
+    <div class="chat-w" id="chatWin">
+      <div class="msg s">مرحباً! أنا مسلم الذكي. اسألني عن أي شيء.</div>
+    </div>
+    <div class="chat-i">
+      <input type="text" id="chatInput" placeholder="اكتب سؤالك..." autocomplete="off">
+      <button class="btn" onclick="sendChat()" id="sendBtn">إرسال</button>
+    </div>
+  </div>
+</div>
+
+<div class="mbar" id="mobileBar">
+  <button onclick="scrollToId('micBtn')" id="nav-mic"><span class="bi">🎤</span><span>الميك</span></button>
+  <button onclick="scrollToId('callBtn')" id="nav-call"><span class="bi">📞</span><span>مكالمة</span></button>
+  <button onclick="scrollToId('cityInput')" id="nav-weather"><span class="bi">🌤️</span><span>طقس</span></button>
+  <button onclick="scrollToId('browserUrl')" id="nav-browser"><span class="bi">🌐</span><span>متصفح</span></button>
+  <button onclick="scrollToId('hijri')" id="nav-islam"><span class="bi">🕌</span><span>إسلاميات</span></button>
+  <button onclick="scrollToId('tvPlayer')" id="nav-tv"><span class="bi">📺</span><span>تلفزيون</span></button>
+  <button onclick="scrollToId('chatWin')" id="nav-chat"><span class="bi">💬</span><span>محادثة</span></button>
+</div>
+
+<div class="modal" id="settingsModal">
+  <div class="mbox">
+    <h3>⚙️ الإعدادات</h3>
+    <div class="settings-group">
+      <label>🔑 مفتاح OpenRouter</label>
+      <input type="text" id="keyInput" placeholder="sk-or-v1-...">
+      <p style="font-size:.72rem">أنشئ مفتاحاً من <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a>. الطلبات: <span id="dailyCount">0</span>/<span id="dailyLimit">50</span></p>
+    </div>
+    <div class="settings-group">
+      <label>🤖 النموذج</label>
+      <select id="modelSelect" onchange="onModelChange()">
+        <option value="openrouter/free">تلقائي (مجاني)</option>
+        <option value="openai/gpt-4o-mini">GPT-4o Mini</option>
+        <option value="google/gemini-flash-1.5">Gemini Flash</option>
+        <option value="anthropic/claude-3.5-sonnet">Claude 3.5</option>
+        <option value="deepseek/deepseek-chat">DeepSeek</option>
+      </select>
+    </div>
+    <div class="settings-group">
+      <label>🎙️ الصوت (لا نهائي)</label>
+      <div style="display:flex;gap:6px;margin-bottom:6px">
+        <select id="voiceSelect" onchange="onVoiceChange()" style="flex:1">
+          <option value="">— اختر صوتاً —</option>
+        </select>
+        <button class="btn g" onclick="loadVoices()" title="تحديث" style="padding:8px 12px;min-height:auto">🔄</button>
+      </div>
+      <input type="text" id="customVoiceId" placeholder="أو الصق voice ID مخصص..." style="width:100%;margin-top:6px;font-size:.78rem">
+      <p style="font-size:.68rem;color:var(--dim);margin-top:4px;line-height:1.5">
+        💡 للحصول على آلاف الأصوات، انسخ أي ID من <a href="https://elevenlabs.io/voice-library" target="_blank" style="color:var(--accent)">مكتبة ElevenLabs</a> والصقه هنا.
+      </p>
+    </div>
+    <div class="settings-group">
+      <label>🌡️ الوحدة</label>
+      <select id="unitSelect" onchange="onUnitChange()">
+        <option value="metric">°C · km/h</option>
+        <option value="imperial">°F · mph</option>
+      </select>
+    </div>
+    <div class="mact">
+      <button class="btn g" onclick="closeSettings()">إغلاق</button>
+      <button class="btn" onclick="saveKey()">حفظ المفتاح</button>
+    </div>
+    <div id="keyTestResult" style="font-size:.74rem;margin-top:8px"></div>
+  </div>
+</div>
+
+<script>
+/* ===== الإعدادات ===== */
+const API='https://openrouter.ai/api/v1/chat/completions';
+const RESP='https://openrouter.ai/api/v1/responses';
+const TTS='https://openrouter.ai/api/v1/audio/speech';
+const TTS_MODELS='https://openrouter.ai/api/v1/audio/speech/models';
+const LIMIT=50;
+const getKey=()=>localStorage.getItem('wx_key')||'';
+const hasKey=()=>{const k=getKey();return k&&k.startsWith('sk-or-')};
+let MODEL=localStorage.getItem('wx_model')||'openrouter/free';
+let UNIT=localStorage.getItem('wx_unit')||'metric';
+
+/* ===== الثيم ===== */
+function applyTheme(t){document.body.classList.toggle('light',t==='light');document.getElementById('themeBtn').textContent=t==='light'?'☀️':'🌙';localStorage.setItem('wx_theme',t)}
+function cycleTheme(){const c=localStorage.getItem('wx_theme')||'dark';applyTheme(c==='dark'?'light':'dark')}
+applyTheme(localStorage.getItem('wx_theme')||'dark');
+
+/* ===== Toast ===== */
+let toastTimer;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2500)}
+
+/* ===== المفتاح ===== */
+function checkKey(){document.getElementById('banner').classList.toggle('show',!hasKey())}
+function openSettings(){
+  document.getElementById('keyInput').value=getKey();
+  document.getElementById('dailyCount').textContent=getCount();
+  document.getElementById('dailyLimit').textContent=LIMIT;
+  document.getElementById('keyTestResult').textContent='';
+  document.getElementById('settingsModal').classList.add('show');
+  if(voiceCatalog.length===0&&hasKey()) loadVoices();
+}
+function closeSettings(){document.getElementById('settingsModal').classList.remove('show')}
+async function saveKey(){
+  const v=document.getElementById('keyInput').value.trim();
+  const res=document.getElementById('keyTestResult');
+  if(!v){res.style.color='#f87171';res.textContent='أدخل مفتاحاً';return}
+  if(!v.startsWith('sk-or-')){res.style.color='#f87171';res.textContent='يبدأ بـ sk-or-';return}
+  localStorage.setItem('wx_key',v);
+  res.style.color='#eab308';res.textContent='⏳ اختبار...';
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Authorization':`Bearer ${v}`,'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:10,messages:[{role:'user',content:'hi'}]})});
+    if(r.status===401){res.style.color='#f87171';res.textContent='❌ مفتاح غير صالح';return}
+    if(!r.ok){const t=await r.text();res.style.color='#f87171';res.textContent=`❌ ${r.status}: ${t.slice(0,80)}`;return}
+    res.style.color='#22c55e';res.textContent='✅ يعمل';
+    checkKey();
+    toast('✅ تم الحفظ');
+    setTimeout(closeSettings,1200);
+  }catch(e){res.style.color='#f87171';res.textContent='❌ '+e.message}
+}
+checkKey();
+const todayKey=()=>'wx_cnt_'+new Date().toISOString().slice(0,10);
+const getCount=()=>parseInt(localStorage.getItem(todayKey())||'0');
+const incCount=()=>localStorage.setItem(todayKey(),getCount()+1);
+
+/* ===== تحذير الميكروفون ===== */
+function checkSecureContext(){
+  const secure=window.isSecureContext||location.protocol==='https:'||location.hostname==='localhost';
+  const hasMedia=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+  document.getElementById('micWarn').classList.toggle('show',!secure&&!hasMedia);
+}
+checkSecureContext();
+
+/* ===== زر الميكروفون ===== */
+let micEnabled=false;
+function updateMicUI(state){
+  const b=document.getElementById('micBtn'),i=document.getElementById('micIcon'),l=document.getElementById('micLabel');
+  b.className='mic-btn'+(state?' '+state:'');
+  if(state==='req'){i.textContent='⏳';l.textContent='جاري طلب الإذن...'}
+  else if(state==='on'){i.textContent='🎤';l.textContent='يعمل — اضغط للإيقاف'}
+  else if(state==='off'){i.textContent='🚫';l.textContent='الإذن مرفوض'}
+  else{i.textContent='🎤';l.textContent='الميكروفون متوقف — اضغط للتفعيل'}
+}
+async function toggleMic(){
+  if(micEnabled){micEnabled=false;stopListening();updateMicUI('idle');setCallStatus('🎤 متوقف','var(--dim)');return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){updateMicUI('off');setCallStatus('❌ استخدم HTTPS','var(--red)');toast('⚠️ افتح عبر HTTPS');return}
+  updateMicUI('req');
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({audio:true});
+    s.getTracks().forEach(t=>t.stop());
+    micEnabled=true;updateMicUI('on');
+    if(!inCall)setCallStatus('✅ مفعّل — اضغط 📞','var(--green)');
+    else startListening();
+  }catch(e){
+    micEnabled=false;updateMicUI('off');
+    if(e.name==='NotAllowedError')setCallStatus('❌ رفضت الإذن','var(--red)');
+    else if(e.name==='NotFoundError')setCallStatus('❌ لا ميكروفون','var(--red)');
+    else setCallStatus('❌ '+e.message,'var(--red)');
+  }
+}
+
+/* ===== الأصوات اللانهائية ===== */
+let voiceCatalog=[];
+async function loadVoices(){
+  const sel=document.getElementById('voiceSelect');
+  if(!sel)return;
+  sel.innerHTML='<option value="">⏳ جاري تحميل الأصوات...</option>';
+  try{
+    const r=await fetch(TTS_MODELS);
+    const data=await r.json();
+    const models=data.data||data.models||[];
+    voiceCatalog=[];
+    models.forEach(m=>{
+      const modelId=m.id;
+      const params=m.output_modalities?.[0]?.supported_parameters?.voice;
+      if(params&&params.values&&Array.isArray(params.values)){
+        params.values.forEach(v=>{
+          const voiceId=typeof v==='string'?v:v.id;
+          if(voiceId){
+            voiceCatalog.push({model:modelId,voiceId:voiceId,label:`${voiceId} — ${m.name||modelId}`});
+          }
+        });
+      }
+      if((!params||!params.values||params.values.length===0)&&m.default_voice){
+        voiceCatalog.push({model:modelId,voiceId:m.default_voice,label:`${m.default_voice} — ${m.name||modelId} (افتراضي)`});
+      }
+    });
+    const seen=new Set();
+    voiceCatalog=voiceCatalog.filter(v=>{const k=v.model+'|'+v.voiceId;if(seen.has(k))return false;seen.add(k);return true});
+    sel.innerHTML='<option value="">— اختر صوتاً —</option>'+voiceCatalog.map((v,i)=>`<option value="${i}">${v.label}</option>`).join('');
+    const saved=localStorage.getItem('wx_voice_custom');
+    if(saved) document.getElementById('customVoiceId').value=saved;
+    const savedIdx=localStorage.getItem('wx_voice_index');
+    if(savedIdx!==null&&voiceCatalog[parseInt(savedIdx)]) sel.value=savedIdx;
+    toast(`✅ تم تحميل ${voiceCatalog.length} صوتاً`);
+  }catch(e){
+    sel.innerHTML='<option value="">⚠️ تعذر التحميل — استخدم ID مخصص</option>';
+    console.error(e);
+  }
+}
+function onVoiceChange(){
+  const sel=document.getElementById('voiceSelect');
+  const custom=document.getElementById('customVoiceId');
+  if(custom.value.trim()){
+    sel.value='';
+    localStorage.setItem('wx_voice_custom',custom.value.trim());
+  }else if(sel.value!==''){
+    custom.value='';
+    localStorage.removeItem('wx_voice_custom');
+    localStorage.setItem('wx_voice_index',sel.value);
+  }else{
+    localStorage.removeItem('wx_voice_custom');
+    localStorage.removeItem('wx_voice_index');
+  }
+  const label=sel.options[sel.selectedIndex]?.text||custom.value.trim()||'افتراضي';
+  toast('🎙️ '+label);
+}
+
+/* ===== الصوت الحقيقي ===== */
+let audioPlayer=null,isSpeaking=false;
+async function playRealVoice(text,onDone){
+  if(!hasKey()){fallbackSpeak(text,onDone);return}
+  let model,voice;
+  const sel=document.getElementById('voiceSelect');
+  const customId=document.getElementById('customVoiceId')?.value.trim();
+  if(customId){
+    model='elevenlabs/eleven-v4-turbo';voice=customId;
+  }else if(sel&&sel.value!==''&&voiceCatalog[parseInt(sel.value)]){
+    const chosen=voiceCatalog[parseInt(sel.value)];
+    model=chosen.model;voice=chosen.voiceId;
+  }else{
+    model='elevenlabs/eleven-v4-turbo';voice='sarah';
+  }
+  try{
+    const r=await fetch(TTS,{method:'POST',headers:{'Authorization':`Bearer ${getKey()}`,'Content-Type':'application/json'},body:JSON.stringify({model,input:text,voice,response_format:'mp3'})});
+    if(!r.ok)throw new Error('فشل الصوت: '+r.status);
+    const b=await r.blob();
+    const url=URL.createObjectURL(b);
+    if(audioPlayer){audioPlayer.pause();URL.revokeObjectURL(audioPlayer.src)}
+    audioPlayer=new Audio(url);
+    audioPlayer.onended=()=>{isSpeaking=false;setWave('idle');URL.revokeObjectURL(url);audioPlayer=null;if(onDone)onDone()};
+    audioPlayer.onerror=()=>{isSpeaking=false;setWave('idle');URL.revokeObjectURL(url);audioPlayer=null;if(onDone)onDone()};
+    isSpeaking=true;
+    setCallStatus('🔊 صوت حقيقي...','var(--accent)');
+    setWave('speak');
+    document.getElementById('interruptHint').classList.add('show');
+    await audioPlayer.play();
+  }catch(e){console.error(e);fallbackSpeak(text,onDone)}
+}
+function fallbackSpeak(text,onDone){
+  if(!('speechSynthesis'in window)){if(onDone)onDone();return}
+  speechSynthesis.cancel();
+  isSpeaking=true;
+  setCallStatus('🔊 صوت احتياطي...','#eab308');
+  setWave('speak');
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ar-SA';
+  u.onend=()=>{isSpeaking=false;setWave('idle');if(onDone)onDone()};
+  u.onerror=()=>{isSpeaking=false;setWave('idle');if(onDone)onDone()};
+  speechSynthesis.speak(u);
+}
+function interruptSpeech(){
+  if(!isSpeaking)return;
+  if(audioPlayer){audioPlayer.pause();audioPlayer=null}
+  speechSynthesis.cancel();
+  isSpeaking=false;
+  setWave('idle');
+  document.getElementById('interruptHint').classList.remove('show');
+  setCallStatus('✋ تمت المقاطعة','var(--accent)');
+  if(inCall&&micEnabled)setTimeout(startListening,300);
+  toast('✋ تمت المقاطعة');
+}
+
+/* ===== المكالمة ===== */
+const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recognition=null,inCall=false,isProcessing=false,voiceLogEl=null;
+let callHistory=[{role:'system',content:'أنت مساعد صوتي ذكي اسمك "مسلم الذكي". أجب بجُمل قصيرة بالعربية. أي موضوع. استخدم get_weather للطقس.'}];
+function voiceLog(role,text){if(!voiceLogEl)voiceLogEl=document.getElementById('voiceLog');voiceLogEl.classList.add('show');const d=document.createElement('div');d.className='vm '+role;d.textContent=text;voiceLogEl.appendChild(d);voiceLogEl.scrollTop=voiceLogEl.scrollHeight}
+function setWave(m){const w=document.getElementById('wave');w.className='wave'+(m?' show '+m:'');if(m!=='speak')document.getElementById('interruptHint').classList.remove('show')}
+function setCallStatus(t,c){const el=document.getElementById('callStatus');el.textContent=t||'';el.style.color=c||'var(--accent)'}
+
+function initRecognition(){
+  if(!SpeechRec)return null;
+  const r=new SpeechRec();
+  r.lang='ar-SA';r.continuous=false;r.interimResults=true;r.maxAlternatives=1;
+  r.onstart=()=>{if(!inCall)return;setCallStatus('🎤 أستمع...','var(--green)');setWave('listen');updateMicUI('on')};
+  r.onresult=(e)=>{
+    let interim='',final='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const t=e.results[i][0].transcript;
+      if(e.results[i].isFinal)final+=t;else interim+=t;
+    }
+    if(interim)setCallStatus('🎤 '+interim,'var(--green)');
+    if(final){const t=final.trim();if(t)handleVoiceInput(t)}
+  };
+  r.onerror=(e)=>{
+    if(e.error==='not-allowed'){setCallStatus('❌ رفض الإذن','var(--red)');updateMicUI('off');micEnabled=false;endCall();return}
+    if(e.error==='no-speech'){if(inCall)setTimeout(()=>{if(inCall&&micEnabled)startListening()},800);return}
+    if(e.error==='aborted')return;
+    if(inCall){setCallStatus('⚠️ '+e.error,'var(--red)');setTimeout(()=>{if(inCall&&micEnabled)startListening()},1500)}
+  };
+  r.onend=()=>{if(inCall&&!isSpeaking&&!isProcessing&&micEnabled)setTimeout(()=>{if(inCall&&!isSpeaking&&!isProcessing&&micEnabled)startListening()},300)};
+  return r;
+}
+function startListening(){if(!inCall||!recognition||!micEnabled)return;try{recognition.start()}catch(e){}}
+function stopListening(){if(recognition){try{recognition.abort()}catch(e){}}}
+
+async function handleVoiceInput(text){
+  if(!inCall)return;
+  if(!hasKey()){voiceLog('sys','⚠️ أدخل المفتاح');playRealVoice('يرجى إدخال المفتاح',endCall);return}
+  if(getCount()>=LIMIT){voiceLog('sys','⛔ الحد');playRealVoice('وصلت للحد اليومي',()=>{});return}
+  voiceLog('you',text);
+  callHistory.push({role:'user',content:text});
+  incCount();
+  isProcessing=true;
+  setCallStatus('🤔 أفكر...','#eab308');
+  setWave('think');
+  try{
+    const r1=await fetch(API,{method:'POST',headers:{'Authorization':`Bearer ${getKey()}`,'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:400,messages:callHistory,tools:[weatherTool],tool_choice:'auto'})});
+    if(!r1.ok)throw new Error('خطأ '+r1.status);
+    const d1=await r1.json();
+    const msg=d1.choices?.[0]?.message;
+    if(!msg)throw new Error('استجابة غير صالحة');
+    let reply='';
+    if(msg.tool_calls?.length){
+      callHistory.push(msg);
+      for(const call of msg.tool_calls){
+        const args=JSON.parse(call.function.arguments||'{}');
+        let tr;
+        try{const w=await fetchWeather(args.location);tr=w;renderWeather(w);pushHist(args.location);localStorage.setItem('wx_last',args.location)}catch(e){tr={error:e.message}}
+        callHistory.push({role:'tool',tool_call_id:call.id,content:JSON.stringify(tr)});
+      }
+      const r2=await fetch(API,{method:'POST',headers:{'Authorization':`Bearer ${getKey()}`,'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:400,messages:callHistory})});
+      const d2=await r2.json();
+      reply=d2.choices?.[0]?.message?.content||'...';
+    }else{reply=msg.content||'...'}
+    reply=cleanForSpeech(reply);
+    callHistory.push({role:'assistant',content:reply});
+    if(callHistory.length>20)callHistory=[callHistory[0],...callHistory.slice(-18)];
+    isProcessing=false;
+    voiceLog('ai',reply);
+    playRealVoice(reply,()=>{if(inCall&&micEnabled)startListening()});
+  }catch(err){
+    isProcessing=false;
+    voiceLog('sys','❌ '+err.message);
+    playRealVoice('حدث خطأ',()=>{if(inCall&&micEnabled)startListening()});
+  }
+}
+function cleanForSpeech(t){return t.replace(/[*_#`~>]/g,'').replace(/\[(.*?)\]\(.*?\)/g,'$1').replace(/\s+/g,' ').trim()}
+
+function testVoice(){
+  if(!hasKey()){openSettings();return}
+  const btn=event.target;
+  btn.disabled=true;btn.textContent='⏳...';
+  playRealVoice('مرحباً، هذا اختبار للصوت من مسلم الذكي.',()=>{btn.disabled=false;btn.textContent='🔊 اختبار الصوت'});
+}
+function toggleCall(){if(inCall)endCall();else startCall()}
+function startCall(){
+  if(!SpeechRec){toast('❌ متصفحك لا يدعم الصوت');return}
+  if(!hasKey()){openSettings();return}
+  if(!micEnabled){toggleMic();return}
+  inCall=true;
+  document.getElementById('callBtn').classList.add('on');
+  document.getElementById('callBtn').textContent='📵';
+  document.getElementById('callLabel').textContent='المكالمة جارية';
+  voiceLogEl=document.getElementById('voiceLog');
+  voiceLogEl.innerHTML='';voiceLogEl.classList.add('show');
+  voiceLog('sys','📞 بدأت المكالمة...');
+  if(!recognition)recognition=initRecognition();
+  const welcome='مرحباً! أنا مسلم الذكي. اسألني عن أي شيء.';
+  voiceLog('ai',welcome);
+  playRealVoice(welcome,()=>{if(inCall&&micEnabled)startListening()});
+}
+function endCall(){
+  inCall=false;isSpeaking=false;isProcessing=false;
+  speechSynthesis.cancel();
+  if(audioPlayer){audioPlayer.pause();audioPlayer=null}
+  stopListening();
+  document.getElementById('callBtn').classList.remove('on');
+  document.getElementById('callBtn').textContent='📞';
+  document.getElementById('callLabel').textContent='اضغط لبدء المكالمة';
+  setCallStatus('');setWave('idle');
+  voiceLog('sys','📴 انتهت المكالمة');
+}
+
+/* ===== الصور ===== */
+function toggleImageSection(){
+  const s=document.getElementById('imageSection');
+  s.classList.toggle('show');
+  if(s.classList.contains('show')){loadGallery();setTimeout(()=>document.getElementById('imagePrompt').focus(),300)}
+}
+async function generateImage(){
+  if(!hasKey()){openSettings();return}
+  const p=document.getElementById('imagePrompt').value.trim();
+  if(!p){document.getElementById('imageStatus').textContent='⚠️ اكتب وصفاً';return}
+  if(getCount()>=LIMIT){document.getElementById('imageStatus').textContent='⛔ الحد اليومي';return}
+  if(!rateOk()){document.getElementById('imageStatus').textContent='⏳ انتظر';return}
+  const btn=document.getElementById('genImageBtn');
+  const st=document.getElementById('imageStatus');
+  const res=document.getElementById('imageResult');
+  btn.disabled=true;btn.textContent='⏳...';
+  st.textContent='🤖 ينشئ الصورة...';
+  res.classList.remove('show');
+  incCount();
+  try{
+    const r=await fetch(RESP,{method:'POST',headers:{'Authorization':`Bearer ${getKey()}`,'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,input:p,tools:[{type:'openrouter:image_generation'}]})});
+    if(!r.ok){const t=await r.text();if(r.status===401)throw new Error('مفتاح غير صالح');if(r.status===402)throw new Error('رصيد غير كافٍ');if(r.status===429)throw new Error('مزدحم');throw new Error('خطأ '+r.status)}
+    const d=await r.json();
+    let img=null;
+    if(d.output&&Array.isArray(d.output)){
+      for(const it of d.output){
+        if(it.type==='image_generation_call'&&it.result){img=it.result;break}
+        if(it.type==='message'&&it.content){for(const c of it.content){if(c.type==='image_url'&&c.image_url?.url){img=c.image_url.url;break}}}
+      }
+    }
+    if(!img)throw new Error('لم تظهر صورة');
+    document.getElementById('generatedImg').src=img;
+    document.getElementById('downloadImgLink').href=img;
+    res.classList.add('show');
+    st.textContent='✅ تم';
+    saveToGallery(img,p);
+    loadGallery();
+    toast('✅ تم إنشاء الصورة');
+  }catch(err){st.textContent='❌ '+err.message}
+  finally{btn.disabled=false;btn.textContent='إنشاء'}
+}
+function saveToGallery(url,prompt){try{let g=JSON.parse(localStorage.getItem('wx_gallery')||'[]');g.unshift({url,prompt,t:Date.now()});g=g.slice(0,20);localStorage.setItem('wx_gallery',JSON.stringify(g))}catch(e){}}
+function loadGallery(){
+  try{
+    const g=JSON.parse(localStorage.getItem('wx_gallery')||'[]');
+    const gal=document.getElementById('gallery');
+    if(g.length===0){gal.classList.remove('show');return}
+    gal.classList.add('show');
+    document.getElementById('galGrid').innerHTML=g.map((it,i)=>`<div class="gal-item" onclick="viewGalleryImage(${i})"><img src="${it.url}"><button class="del" onclick="event.stopPropagation();deleteGalleryImage(${i})">✕</button></div>`).join('');
+  }catch(e){}
+}
+function viewGalleryImage(i){try{const g=JSON.parse(localStorage.getItem('wx_gallery')||'[]');if(g[i]){document.getElementById('generatedImg').src=g[i].url;document.getElementById('downloadImgLink').href=g[i].url;document.getElementById('imageResult').classList.add('show')}}catch(e){}}
+function deleteGalleryImage(i){try{let g=JSON.parse(localStorage.getItem('wx_gallery')||'[]');g.splice(i,1);localStorage.setItem('wx_gallery',JSON.stringify(g));loadGallery()}catch(e){}}
+
+/* ===== المتصفح المدمج ===== */
+let browserHistory=[];
+let browserHistoryIdx=-1;
+function normalizeUrl(input){
+  let url=input.trim();
+  if(!url)return null;
+  if(!url.match(/^https?:\/\//i)&&!url.match(/^about:/i)){
+    if(url.includes('.')&&!url.includes(' ')){url='https://'+url}
+    else{url='https://html.duckduckgo.com/html/?q='+encodeURIComponent(url)}
+  }
+  return url;
+}
+function browserGo(){
+  const input=document.getElementById('browserUrl');
+  const url=normalizeUrl(input.value);
+  if(!url)return;
+  browserOpen(url);
+}
+function browserOpen(url){
+  if(!url)return;
+  const frame=document.getElementById('browserFrame');
+  const empty=document.getElementById('browserEmpty');
+  const status=document.getElementById('browserStatus');
+  const urlInput=document.getElementById('browserUrl');
+  status.textContent='⏳ جاري التحميل...';
+  empty.classList.add('hide');
+  frame.classList.remove('hide');
+  frame.src=url;
+  urlInput.value=url;
+  if(browserHistoryIdx<browserHistory.length-1){browserHistory=browserHistory.slice(0,browserHistoryIdx+1)}
+  browserHistory.push(url);
+  browserHistoryIdx=browserHistory.length-1;
+  clearTimeout(window._browserTimeout);
+  window._browserTimeout=setTimeout(()=>{
+    if(frame.src===url){
+      status.innerHTML='✅ تم التحميل — إذا ظهرت صفحة فارغة فالموقع يمنع التضمين. <a href="#" onclick="openInNewTab();return false" style="color:var(--accent)">فتح خارجياً ↗️</a>';
+    }
+  },3500);
+}
+function browserBack(){
+  if(browserHistoryIdx<=0){toast('لا يوجد سابق');return}
+  browserHistoryIdx--;
+  const url=browserHistory[browserHistoryIdx];
+  document.getElementById('browserFrame').src=url;
+  document.getElementById('browserUrl').value=url;
+}
+function browserReload(){
+  const frame=document.getElementById('browserFrame');
+  if(!frame.src||frame.src==='about:blank'){toast('لا صفحة');return}
+  frame.src=frame.src;
+  document.getElementById('browserStatus').textContent='🔄 تحديث...';
+}
+function openInNewTab(){
+  const url=document.getElementById('browserUrl').value.trim();
+  if(!url){toast('⚠️ لا رابط');return}
+  const fullUrl=normalizeUrl(url);
+  if(fullUrl)window.open(fullUrl,'_blank','noopener,noreferrer');
+}
+
+/* ===== الطقس ===== */
+const WMO={0:'صافٍ',1:'صافٍ غالباً',2:'غائم جزئياً',3:'غائم',45:'ضباب',48:'ضباب متجمد',51:'رذاذ',53:'رذاذ',55:'رذاذ كثيف',61:'مطر خفيف',63:'مطر',65:'مطر غزير',71:'ثلج خفيف',73:'ثلج',75:'ثلج كثيف',80:'زخات',81:'زخات',82:'زخات عنيفة',95:'عاصفة',96:'عاصفة مع برد',99:'عاصفة شديدة'};
+const ICON={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',61:'🌦️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',80:'🌦️',81:'🌧️',82:'⛈️',95:'⛈️',96:'⛈️',99:'⛈️'};
+function aqiInfo(a){if(a<=50)return{t:'جيد',c:'#22c55e'};if(a<=100)return{t:'مقبول',c:'#eab308'};if(a<=150)return{t:'حساس',c:'#f97316'};if(a<=200)return{t:'غير صحي',c:'#ef4444'};return{t:'خطير',c:'#7f1d1d'}}
+function uvInfo(u){if(u<3)return'منخفض';if(u<6)return'متوسط';if(u<8)return'مرتفع';if(u<11)return'مرتفع جداً';return'خطير'}
+let lastReq=0;
+function rateOk(){const n=Date.now();if(n-lastReq<1500)return false;lastReq=n;return true}
+const TTL=10*60*1000;
+function cGet(k){try{const r=localStorage.getItem('wxc_'+k);if(!r)return null;const o=JSON.parse(r);if(Date.now()-o.t>TTL){localStorage.removeItem('wxc_'+k);return null}return o.d}catch{return null}}
+function cSet(k,d){try{localStorage.setItem('wxc_'+k,JSON.stringify({t:Date.now(),d}))}catch{}}
+function getFavs(){try{return JSON.parse(localStorage.getItem('wx_favs')||'[]')}catch{return[]}}
+function toggleFav(c){const a=getFavs();const i=a.findIndex(x=>x.toLowerCase()===c.toLowerCase());if(i>=0)a.splice(i,1);else a.push(c);localStorage.setItem('wx_favs',JSON.stringify(a));renderChips()}
+function getHist(){try{return JSON.parse(localStorage.getItem('wx_hist')||'[]')}catch{return[]}}
+function pushHist(c){let a=getHist().filter(x=>x.toLowerCase()!==c.toLowerCase());a.unshift(c);a=a.slice(0,5);localStorage.setItem('wx_hist',JSON.stringify(a));renderChips()}
+function renderChips(){const el=document.getElementById('chips');const favs=getFavs(),hist=getHist();const items=[];favs.forEach(c=>items.push({city:c,fav:true}));hist.filter(c=>!favs.some(f=>f.toLowerCase()===c.toLowerCase())).forEach(c=>items.push({city:c,fav:false}));el.innerHTML=items.map(i=>`<span class="chip ${i.fav?'fav':''}" onclick="quickCity('${i.city.replace(/'/g,"\\'")}')">${i.fav?'⭐':'🕘'} ${i.city}<span class="x" onclick="event.stopPropagation();toggleFav('${i.city.replace(/'/g,"\\'")}')">✕</span></span>`).join('')}
+function quickCity(c){document.getElementById('cityInput').value=c;askAI()}
+async function fetchWeather(location){
+  const ck='w_'+location.toLowerCase();
+  const cached=cGet(ck);if(cached)return cached;
+  const g=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(location)}&count=1&language=ar`);
+  if(!g.ok)throw new Error('فشل البحث');
+  const gd=await g.json();
+  if(!gd.results?.length)throw new Error('لم يتم العثور: '+location);
+  const p=gd.results[0];
+  const params=new URLSearchParams({latitude:p.latitude,longitude:p.longitude,current:'temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,uv_index',daily:'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max',timezone:'auto',forecast_days:'7',temperature_unit:UNIT==='imperial'?'fahrenheit':'celsius',wind_speed_unit:UNIT==='imperial'?'mph':'kmh'});
+  const w=await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+  if(!w.ok)throw new Error('فشل الطقس');
+  const wd=await w.json();
+  const c=wd.current,d=wd.daily;
+  let aqi=null;
+  try{const aq=await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${p.latitude}&longitude=${p.longitude}&current=european_aqi`);const aqd=await aq.json();aqi=aqd.current?.european_aqi??null}catch{}
+  const r={city:p.name+(p.country?'، '+p.country:''),temp:c.temperature_2m,feels:c.apparent_temperature,humidity:c.relative_humidity_2m,wind:c.wind_speed_10m,code:c.weather_code,condition:WMO[c.weather_code]||'غير معروف',uv:c.uv_index??d.uv_index_max?.[0]??null,aqi,sunrise:d.sunrise?.[0]||null,sunset:d.sunset?.[0]||null,daily:d.time?.map((t,i)=>({date:t,code:d.weather_code[i],tmax:d.temperature_2m_max[i],tmin:d.temperature_2m_min[i]}))||[]};
+  cSet(ck,r);return r;
+}
+let currentWeather=null;
+function fmtTime(iso){if(!iso)return'--';return new Date(iso).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}
+function fmtDay(iso){const d=new Date(iso);return['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][d.getDay()]}
+function cT(t){return UNIT==='imperial'?Math.round(t*9/5+32):Math.round(t)}
+function cW(w){return UNIT==='imperial'?Math.round(w*0.621371):Math.round(w)}
+function tU(){return UNIT==='imperial'?'°F':'°C'}
+function wU(){return UNIT==='imperial'?'mph':'km/h'}
+function renderWeather(w){
+  currentWeather=w;
+  document.getElementById('weatherCard').classList.add('show');
+  document.getElementById('tempBig').innerHTML=`${cT(w.temp)}<span>${tU()}</span>`;
+  document.getElementById('condText').textContent=w.condition;
+  document.getElementById('locName').textContent=w.city+' '+(ICON[w.code]||'');
+  document.getElementById('updatedAt').textContent='الآن';
+  document.getElementById('humidity').innerHTML=`${w.humidity}<small>%</small>`;
+  document.getElementById('wind').innerHTML=`${cW(w.wind)}<small> ${wU()}</small>`;
+  document.getElementById('feels').innerHTML=`${cT(w.feels)}<small>${tU()}</small>`;
+  document.getElementById('condShort').textContent=w.condition;
+  document.getElementById('extraGrid').classList.add('show');
+  document.getElementById('sunriseV').textContent=fmtTime(w.sunrise);
+  document.getElementById('sunsetV').textContent=fmtTime(w.sunset);
+  document.getElementById('uvV').textContent=w.uv!=null?`${Math.round(w.uv)} (${uvInfo(w.uv)})`:'--';
+  if(w.aqi!=null){const info=aqiInfo(w.aqi);document.getElementById('aqiV').innerHTML=`<span class="aqi-b" style="background:${info.c}">${w.aqi} ${info.t}</span>`}else document.getElementById('aqiV').textContent='--';
+  if(w.daily?.length){
+    document.getElementById('forecastSection').classList.add('show');
+    document.getElementById('forecastList').innerHTML=w.daily.map((d,i)=>`<div class="fc-d"><div class="n">${i===0?'اليوم':fmtDay(d.date)}</div><div class="i">${ICON[d.code]||'🌡️'}</div><div class="mx">${cT(d.tmax)}°</div><div class="mn">${cT(d.tmin)}°</div></div>`).join('');
+  }
+  const alerts=[];
+  if(w.code>=95)alerts.push('⛈️ عاصفة!');
+  if(cT(w.temp)>45)alerts.push('🔥 حرارة!');
+  if(cT(w.temp)<0)alerts.push('❄️ تجمد!');
+  if(w.uv>8)alerts.push('☀️ UV!');
+  if(w.aqi!=null&&w.aqi>150)alerts.push('🫁 هواء سيئ!');
+  const ab=document.getElementById('alertBox');
+  if(alerts.length){ab.classList.add('show');ab.innerHTML=alerts.join('<br>')}else ab.classList.remove('show');
+  document.getElementById('actionRow').classList.add('show');
+  document.title=(ICON[w.code]||'🌤️')+' مسلم الذكي';
+}
+function onUnitChange(){UNIT=document.getElementById('unitSelect').value;localStorage.setItem('wx_unit',UNIT);if(currentWeather)renderWeather(currentWeather)}
+function onModelChange(){MODEL=document.getElementById('modelSelect').value;localStorage.setItem('wx_model',MODEL)}
+const weatherTool={type:'function',function:{name:'get_weather',description:'بيانات الطقس لمدينة',parameters:{type:'object',properties:{location:{type:'string'}},required:['location']}}};
+
+async function askAI(){
+  if(!hasKey()){openSettings();return}
+  if(getCount()>=LIMIT){document.getElementById('status').innerHTML='<span class="err">⛔ الحد</span>';return}
+  const city=document.getElementById('cityInput').value.trim();
+  const st=document.getElementById('status'),btn=document.getElementById('searchBtn');
+  if(!city){st.innerHTML='<span class="err">أدخل مدينة</span>';return}
+  if(!rateOk()){st.innerHTML='<span class="err">⏳</span>';return}
+  btn.disabled=true;st.className='status';st.textContent='🤔...';incCount();
+  try{
+    const r1=await fetch(API,{method:'POST',headers:{'Authorization':`Bearer ${getKey()}`,'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:800,messages:[{role:'system',content:'أنت خبير طقس. حلل بالعربية.'},{role:'user',content:`كيف الطقس في ${city}؟`}],tools:[weatherTool],tool_choice:{type:'function',function:{name:'get_weather'}}})});
+    if(!r1.ok)throw new Error('خطأ '+r1.status);
+    const d1=await r1.json();
+    const msg=d1.choices?.[0]?.message;
+    if(!msg)throw new Error('استجابة غير صالحة');
+    if(!msg.tool_calls?.length){document.getElementById('aiBox').classList.add('show');document.getElementById('aiText').textContent=msg.content||'';st.className='status ok';st.textContent='✅';return}
+    const call=msg.tool_calls[0];
+    const args=JSON.parse(call.function.arguments);
+    st.textContent=`🌍 ${args.location}...`;
+    const w=await fetchWeather(args.location);
+    renderWeather(w);pushHist(args.location);localStorage.setItem('wx_last',args.location);
+    st.textContent='🤖...';
+    const r2=await fetch(API,{method:'POST',headers:{'Authorization':`Bearer ${getKey()}`,'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:800,messages:[{role:'system',content:'أنت خبير طقس. حلل بالعربية.'},{role:'user',content:`كيف الطقس في ${city}؟`},msg,{role:'tool',tool_call_id:call.id,content:JSON.stringify(w)}]})});
+    const d2=await r2.json();
+    const fm=d2.choices?.[0]?.message;
+    if(fm?.content){document.getElementById('aiBox').classList.add('show');document.getElementById('aiText').textContent=fm.content;lastAnalysis=fm.content;st.className='status ok';st.textContent='✅'}else{st.className='status ok';st.textContent='✅ بيانات'}
+  }catch(err){st.className='status err';st.innerHTML=`❌ ${err.message}`}
+  finally{btn.disabled=false}
+}
+let lastAnalysis='';
+function regen(){if(currentWeather){document.getElementById('cityInput').value=currentWeather.city.split('،')[0];askAI()}}
+function shareIt(){const text=lastAnalysis||document.getElementById('status').textContent;if(navigator.share){navigator.share({title:'مسلم الذكي',text}).catch(()=>{})}else{navigator.clipboard.writeText(text).then(()=>toast('✅ تم النسخ'))}}
+function speakIt(){if(!lastAnalysis)return;playRealVoice(lastAnalysis)}
+function useLocation(){
+  if(!navigator.geolocation){toast('❌ لا يدعم الموقع');return}
+  document.getElementById('status').textContent='📍...';
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    try{
+      const {latitude,longitude}=pos.coords;
+      const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=&latitude=${latitude}&longitude=${longitude}&count=1&language=ar`);
+      const g=await r.json();
+      if(g.results?.[0]){document.getElementById('cityInput').value=g.results[0].name;askAI()}
+      else document.getElementById('status').innerHTML='<span class="err">تعذر التحديد</span>';
+    }catch(e){document.getElementById('status').innerHTML='<span class="err">❌</span>'}
+  },()=>{document.getElementById('status').innerHTML='<span class="err">تعذر</span>'},{timeout:8000});
+}
+
+/* ===== إسلاميات ===== */
+async function loadIslamic(){
+  try{
+    let lat,lon;
+    const saved=localStorage.getItem('wx_loc');
+    if(saved){const l=JSON.parse(saved);lat=l.lat;lon=l.lon}
+    else if(navigator.geolocation){
+      const pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:8000}));
+      lat=pos.coords.latitude;lon=pos.coords.longitude;
+      localStorage.setItem('wx_loc',JSON.stringify({lat,lon}));
+    }else{lat=24.7136;lon=46.6753;localStorage.setItem('wx_loc',JSON.stringify({lat,lon}))}
+    const r=await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=4`);
+    const d=await r.json();
+    const t=d.data.timings;
+    const h=d.data.date.hijri;
+    const months=['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الثاني','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+    document.getElementById('hijri').textContent=`📅 ${h.day} ${months[h.month.number-1]} ${h.year} هـ`;
+    const prayers=[['Fajr','الفجر','🌅'],['Sunrise','الشروق','🌄'],['Dhuhr','الظهر','☀️'],['Asr','العصر','🌤️'],['Maghrib','المغرب','🌇'],['Isha','العشاء','🌙']];
+    document.getElementById('ptGrid').innerHTML=prayers.map(([k,name,icon])=>`<div class="pt-item"><span class="pt-name">${icon} ${name}</span><span class="pt-time">${t[k].split(' ')[0]}</span></div>`).join('');
+    const now=new Date();
+    const nowMin=now.getHours()*60+now.getMinutes();
+    let nextPrayer=null,nextTime=null;
+    for(const [k,name] of prayers.slice(0,6)){
+      const [hh,mm]=t[k].split(' ')[0].split(':').map(Number);
+      const m=hh*60+mm;
+      if(m>nowMin){nextPrayer=name;nextTime=t[k].split(' ')[0];break}
+    }
+    if(!nextPrayer){nextPrayer='الفجر';nextTime=t.Fajr.split(' ')[0]}
+    document.getElementById('nextPrayer').textContent=`⏰ الصلاة القادمة: ${nextPrayer} — ${nextTime}`;
+    const q=await fetch(`https://api.aladhan.com/v1/qibla/${lat}/${lon}`);
+    const qd=await q.json();
+    const dir=qd.data.direction;
+    document.getElementById('qiblaNeedle').style.transform=`rotate(${dir}deg)`;
+    document.getElementById('qiblaDeg').textContent=`${dir.toFixed(1)}° من الشمال`;
+  }catch(e){document.getElementById('hijri').textContent='⚠️ تعذر التحميل'}
+}
+
+/* ===== أذكار ===== */
+const ADHKAR=[
+  {t:'سُبْحَانَ اللَّهِ',n:33},{t:'الْحَمْدُ لِلَّهِ',n:33},{t:'اللَّهُ أَكْبَرُ',n:33},
+  {t:'لَا إِلَٰهَ إِلَّا اللَّهُ',n:100},{t:'أَسْتَغْفِرُ اللَّهَ',n:100},
+  {t:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',n:33},
+  {t:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',n:100},{t:'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ',n:100}
+];
+let dhikrIdx=0,dhikrCount=0;
+function renderAdhkar(){
+  document.getElementById('adhkarTabs').innerHTML=ADHKAR.map((d,i)=>`<button class="adhkar-tab ${i===dhikrIdx?'active':''}" onclick="selectDhikr(${i})">${d.t}</button>`).join('');
+  document.getElementById('adhkarDisplay').textContent=ADHKAR[dhikrIdx].t;
+  document.getElementById('adhkarCount').textContent=`${dhikrCount} / ${ADHKAR[dhikrIdx].n}`;
+}
+function selectDhikr(i){dhikrIdx=i;dhikrCount=0;renderAdhkar()}
+function tapDhikr(){dhikrCount++;if(dhikrCount>=ADHKAR[dhikrIdx].n){toast('✅ أكملت '+ADHKAR[dhikrIdx].n+' مرة');dhikrCount=0}renderAdhkar()}
+function resetDhikr(){dhikrCount=0;renderAdhkar()}
+
+/* ===== ملاحظات ===== */
+function initNotes(){
+  const n=document.getElementById('notes');
+  n.value=localStorage.getItem('wx_notes')||'';
+  n.addEventListener('input',e=>{
+    localStorage.setItem('wx_notes',e.target.value);
+    document.getElementById('notesInfo').textContent='💾 محفوظة '+new Date().toLocaleTimeString('ar-EG');
+  });
+}
+
+/* ===== زكاة ===== */
+function calcZakat(){
+  const money=parseFloat(document.getElementById('zakatMoney').value)||0;
+  const gold=parseFloat(document.getElementById('zakatGold').value)||0;
+  const goldPrice=parseFloat(document.getElementById('zakatGoldPrice').value)||0;
+  const total=money+(gold*goldPrice);
+  const zakat=total*0.025;
+  const nisab=85*goldPrice;
+  const res=document.getElementById('zakatResult');
+  if(goldPrice===0){res.innerHTML=`<div class="zr-row" style="color:#eab308">⚠️ أدخل سعر جرام الذهب</div>`;return}
+  if(total<nisab){res.innerHTML=`<div class="zr-row">الإجمالي: ${total.toFixed(2)} ريال</div><div class="zr-row" style="color:#eab308">⚠️ أقل من النصاب (${nisab.toFixed(2)})</div>`}
+  else{res.innerHTML=`<div class="zr-row">الإجمالي: ${total.toFixed(2)} ريال</div><div class="zr-row">النصاب: ${nisab.toFixed(2)} ريال</div><div class="zr-row zr-main">💰 الزكاة (2.5%): ${zakat.toFixed(2)} ريال</div>`}
+}
+
+/* ===== القرآن ===== */
+let surahAudioUrl=null;
+async function initQuran(){
+  try{
+    const r=await fetch('https://api.alquran.cloud/v1/surah');
+    const d=await r.json();
+    const sel=document.getElementById('surahSelect');
+    sel.innerHTML=d.data.map(s=>`<option value="${s.number}">${s.number}. ${s.name} (${s.numberOfAyahs} آية)</option>`).join('');
+    document.getElementById('quranStatus').textContent='✅ اختر سورة';
+  }catch(e){document.getElementById('quranStatus').textContent='⚠️ تعذر التحميل'}
+}
+async function loadSurah(){
+  const num=document.getElementById('surahSelect').value;
+  if(!num)return;
+  const st=document.getElementById('quranStatus');
+  const box=document.getElementById('quranAyahs');
+  st.textContent='⏳ تحميل...';
+  box.innerHTML='';
+  document.getElementById('quranPlayBtn').style.display='none';
+  surahAudioUrl=null;
+  try{
+    const r=await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,ar.alafasy`);
+    const d=await r.json();
+    const textEd=d.data.find(e=>e.edition.identifier==='quran-uthmani');
+    const audioEd=d.data.find(e=>e.edition.identifier==='ar.alafasy');
+    if(!textEd)throw new Error('لا يوجد نص');
+    box.innerHTML=textEd.ayahs.map(a=>`<div class="ayah">${a.text}<span class="ayah-num">${a.numberInSurah}</span></div>`).join('');
+    st.textContent=`✅ ${textEd.name} — ${textEd.ayahs.length} آية`;
+    if(audioEd&&audioEd.ayahs?.[0]?.audio){
+      surahAudioUrl=audioEd.ayahs[0].audio;
+      if(audioEd.ayahs[0].audioSecondary&&audioEd.ayahs[0].audioSecondary[0]){surahAudioUrl=audioEd.ayahs[0].audioSecondary[0]}
+      document.getElementById('quranPlayBtn').style.display='block';
+    }
+  }catch(e){st.textContent='❌ فشل التحميل: '+e.message}
+}
+function playSurahAudio(){
+  if(!surahAudioUrl){toast('⚠️ لا يوجد صوت');return}
+  if(audioPlayer){audioPlayer.pause()}
+  audioPlayer=new Audio(surahAudioUrl);
+  audioPlayer.play().catch(()=>toast('❌ تعذر التشغيل'));
+  toast('▶️ تشغيل التلاوة');
+}
+
+/* ===== حديث ===== */
+let hadithsCache=null;
+async function loadHadith(){
+  const box=document.getElementById('hadithText');
+  const meta=document.getElementById('hadithMeta');
+  box.textContent='⏳ تحميل...';
+  meta.textContent='';
+  try{
+    if(!hadithsCache){
+      const r=await fetch('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-nawawi.min.json');
+      const d=await r.json();
+      hadithsCache=d.hadiths||[];
+    }
+    if(!hadithsCache.length)throw new Error('لا توجد أحاديث');
+    const h=hadithsCache[Math.floor(Math.random()*hadithsCache.length)];
+    box.textContent=h.text||'—';
+    meta.textContent=`📚 الأربعين النووية — حديث رقم ${h.hadithnumber||'?'}`;
+  }catch(e){box.textContent='⚠️ تعذر التحميل';meta.textContent=e.message}
+}
+
+/* ===== عملات ===== */
+async function loadCurrency(){
+  const st=document.getElementById('currStatus');
+  const grid=document.getElementById('currGrid');
+  st.textContent='⏳ تحديث...';
+  grid.innerHTML='';
+  try{
+    const r=await fetch('https://open.er-api.com/v6/latest/SAR');
+    const d=await r.json();
+    if(!d.rates)throw new Error('لا بيانات');
+    const currencies=['USD','EUR','GBP','AED','KWD','EGP','TRY','INR'];
+    const names={USD:'دولار',EUR:'يورو',GBP:'إسترليني',AED:'درهم',KWD:'دينار كويتي',EGP:'جنيه مصري',TRY:'ليرة',INR:'روبية'};
+    grid.innerHTML=currencies.map(c=>{const v=d.rates[c];if(!v)return'';return `<div class="curr-item"><span class="curr-code">${c} <small style="color:var(--dim)">${names[c]}</small></span><span class="curr-val">${v.toFixed(2)}</span></div>`}).join('');
+    st.textContent=`✅ آخر تحديث: ${new Date(d.time_last_update_utc).toLocaleString('ar-EG')}`;
+  }catch(e){st.textContent='❌ فشل: '+e.message}
+}
+
+/* ===== تلفزيون ===== */
+const TV_CHANNELS=[
+  {name:'القرآن الكريم',flag:'🇸🇦',url:'https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8'},
+  {name:'السنة النبوية',flag:'🇸🇦',url:'https://drk6xq0vhn.gpcdn.net/hls/saudi_sunnah.m3u8'},
+  {name:'قناة القرآن (قطر)',flag:'🇶🇦',url:'https://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8'},
+  {name:'البحرين قرآن',flag:'🇧🇭',url:'http://185.105.4.106:1935/live/Bahrain%20Quran/chunklist.m3u8?v=1548640033'},
+  {name:'اقرأ TV',flag:'🇸🇦',url:'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8'},
+  {name:'المدينة TV',flag:'🇸🇦',url:'https://tvsen3.aynaott.com/z24qLsqV/index.m3u8'},
+  {name:'الاستقامة',flag:'🇴🇲',url:'https://jmc-live.ercdn.net/alistiqama/alistiqama.m3u8'},
+  {name:'القمر',flag:'🇦🇪',url:'https://streamer3.premio.link/alqamar/playlist.m3u8'},
+  {name:'الحدث',flag:'🇸🇦',url:'https://live.alarabiya.net/alarabiapublish/alhadath.smil/alarabiapublish/alhadath_1080p/chunks.m3u8'},
+  {name:'RT عربي',flag:'🌐',url:'https://rt-arb.rttv.com/dvr/rtarab/playlist.m3u8'},
+  {name:'beIN Sports 1',flag:'🇶🇦',url:'https://py.dencreak.com/bn_u_576P_1.m3u8'},
+  {name:'beIN Sports 3',flag:'🇶🇦',url:'https://95.179.168.179/bein3/index.m3u8'},
+  {name:'beIN Sports Xtra',flag:'🌐',url:'https://bein-xtra-bein.amagi.tv/playlist.m3u8'},
+  {name:'beIN Sports Xtra ES',flag:'🇪🇸',url:'https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8'}
+];
+let tvHls=null,tvActiveIdx=-1;
+function renderChannels(){
+  const box=document.getElementById('tvChannels');
+  if(!box)return;
+  box.innerHTML=TV_CHANNELS.map((ch,i)=>`<button class="tv-ch ${i===tvActiveIdx?'active':''}" onclick="playChannel(${i})"><span class="flag">${ch.flag}</span><span>${ch.name}</span></button>`).join('');
+  document.getElementById('tvStatus').textContent=`✅ ${TV_CHANNELS.length} قناة متاحة`;
+}
+function playChannel(idx){
+  const ch=TV_CHANNELS[idx];if(!ch)return;
+  tvActiveIdx=idx;renderChannels();
+  const video=document.getElementById('tvPlayer');
+  const overlay=document.getElementById('tvOverlay');
+  const status=document.getElementById('tvStatus');
+  overlay.textContent='⏳ جاري التشغيل...';
+  overlay.classList.remove('hide');
+  status.textContent='⏳ جاري التشغيل...';
+  if(tvHls){tvHls.destroy();tvHls=null}
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  if(typeof Hls!=='undefined'&&Hls.isSupported()){
+    tvHls=new Hls({enableWorker:true,lowLatencyMode:false});
+    tvHls.loadSource(ch.url);
+    tvHls.attachMedia(video);
+    tvHls.on(Hls.Events.MANIFEST_PARSED,()=>{video.play().then(()=>{overlay.classList.add('hide');status.textContent=`▶️ ${ch.name} — قيد التشغيل`}).catch(()=>{overlay.textContent='⚠️ اضغط ▶️';status.textContent='⚠️ اضغط ▶️'})});
+    tvHls.on(Hls.Events.ERROR,(e,data)=>{if(data.fatal){overlay.textContent='❌ تعذر التشغيل';status.textContent='❌ فشل التحميل';if(tvHls){tvHls.destroy();tvHls=null}}});
+  }else if(video.canPlayType('application/vnd.apple.mpegurl')){
+    video.src=ch.url;
+    video.addEventListener('loadedmetadata',()=>{video.play().then(()=>{overlay.classList.add('hide');status.textContent=`▶️ ${ch.name} — قيد التشغيل`}).catch(()=>{overlay.textContent='⚠️ اضغط ▶️'})},{once:true});
+    video.addEventListener('error',()=>{overlay.textContent='❌ تعذر التشغيل';status.textContent='❌ فشل'},{once:true});
+  }else{overlay.textContent='❌ غير مدعوم';status.textContent='❌ غير مدعوم'}
+}
+function loadChannels(){renderChannels()}
+
+/* ===== قنوات شاملة M3U8 ===== */
+let m3uChannels=[],m3uFiltered=[],m3uHls=null;
+async function loadM3U(url){
+  const st=document.getElementById('m3uStatus');
+  const box=document.getElementById('m3uChannels');
+  st.textContent='⏳ جاري التحميل...';
+  box.innerHTML='';
+  try{
+    const proxy='https://api.allorigins.win/raw?url=';
+    const res=await fetch(proxy+encodeURIComponent(url));
+    if(!res.ok)throw new Error('فشل: '+res.status);
+    const text=await res.text();
+    m3uChannels=parseM3U(text);
+    if(!m3uChannels.length)throw new Error('فارغة');
+    m3uFiltered=m3uChannels;
+    renderM3U();
+    st.textContent=`✅ ${m3uChannels.length} قناة`;
+  }catch(e){st.textContent='❌ '+e.message}
+}
+async function loadM3UCustom(){
+  const url=document.getElementById('m3uUrlInput').value.trim();
+  if(!url){document.getElementById('m3uStatus').textContent='⚠️ أدخل رابطاً';return}
+  await loadM3U(url);
+}
+function parseM3U(text){
+  const lines=text.split(/\r?\n/);
+  const channels=[];
+  let current=null;
+  for(const line of lines){
+    const l=line.trim();if(!l)continue;
+    if(l.startsWith('#EXTINF')){
+      const nm=l.match(/,(.*)$/);
+      const name=nm?nm[1].trim():'قناة';
+      const logoM=l.match(/tvg-logo="([^"]*)"/);
+      const groupM=l.match(/group-title="([^"]*)"/);
+      current={name,logo:logoM?logoM[1]:'',group:groupM?groupM[1]:'',url:''};
+    }else if(l.startsWith('#EXTVLCOPT')||l.startsWith('#KODIPROP')||l.startsWith('#EXTGRP')){continue}
+    else if(!l.startsWith('#')&&current){
+      current.url=l;
+      if(current.url.match(/^https?:\/\//))channels.push(current);
+      current=null;
+    }
+  }
+  const seen=new Set();
+  return channels.filter(c=>{const k=c.name+'|'+c.url;if(seen.has(k))return false;seen.add(k);return true});
+}
+function renderM3U(){
+  const box=document.getElementById('m3uChannels');
+  const st=document.getElementById('m3uStatus');
+  if(!m3uFiltered.length){box.innerHTML='<div style="text-align:center;color:var(--dim);font-size:.78rem;padding:10px">لا توجد قنوات مطابقة</div>';return}
+  const limit=200;
+  const list=m3uFiltered.slice(0,limit);
+  box.innerHTML=list.map((ch,i)=>`<button class="tv-ch" onclick="playM3UChannel(${i})" title="${ch.name}"><span class="flag">${ch.logo?'<img src="'+ch.logo+'" style="width:20px;height:20px;object-fit:contain" onerror="this.style.display=\'none\'">':'📺'}</span><span>${ch.name}</span></button>`).join('');
+  if(m3uFiltered.length>limit){st.textContent=`✅ ${m3uChannels.length} قناة — أول ${limit}`}else{st.textContent=`✅ ${m3uFiltered.length} قناة`}
+}
+function filterM3U(){
+  const q=document.getElementById('m3uSearch').value.trim().toLowerCase();
+  if(!q){m3uFiltered=m3uChannels;renderM3U();return}
+  m3uFiltered=m3uChannels.filter(ch=>ch.name.toLowerCase().includes(q)||(ch.group&&ch.group.toLowerCase().includes(q)));
+  renderM3U();
+}
+function playM3UChannel(idx){
+  const ch=m3uFiltered[idx];if(!ch)return;
+  const video=document.getElementById('tvPlayer');
+  const overlay=document.getElementById('tvOverlay');
+  const status=document.getElementById('tvStatus');
+  overlay.textContent='⏳ جاري التشغيل...';
+  overlay.classList.remove('hide');
+  status.textContent='⏳ '+ch.name+'...';
+  if(tvHls){tvHls.destroy();tvHls=null}
+  if(m3uHls){m3uHls.destroy();m3uHls=null}
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  if(typeof Hls!=='undefined'&&Hls.isSupported()){
+    m3uHls=new Hls({enableWorker:true,lowLatencyMode:false});
+    m3uHls.loadSource(ch.url);
+    m3uHls.attachMedia(video);
+    m3uHls.on(Hls.Events.MANIFEST_PARSED,()=>{video.play().then(()=>{overlay.classList.add('hide');status.textContent=`▶️ ${ch.name}`}).catch(()=>{overlay.textContent='⚠️ اضغط ▶️'})});
+    m3uHls.on(Hls.Events.ERROR,(e,data)=>{if(data.fatal){overlay.textContent='❌ تعذر التشغيل';status.textContent='❌ فشل';if(m3uHls){m3uHls.destroy();m3uHls=null}}});
+  }else if(video.canPlayType('application/vnd.apple.mpegurl')){
+    video.src=ch.url;
+    video.addEventListener('loadedmetadata',()=>{video.play().then(()=>{overlay.classList.add('hide');status.textContent=`▶️ ${ch.name}`}).catch(()=>{overlay.textContent='⚠️ اضغط ▶️'})},{once:true});
+    video.addEventListener('error',()=>{overlay.textContent='❌ تعذر التشغيل';status.textContent='❌ فشل'},{once:true});
+  }else{overlay.textContent='❌ غير مدعوم';status.textContent='❌ غير مدعوم'}
+}
+
+/* ===== المحادثة ===== */
+let chatHistory=[{role:'system',content:'أنت مساعد ذكي اسمك "مسلم الذكي". بالعربية. أي موضوع. استخدم get_weather للطقس.'}];
+try{const saved=localStorage.getItem('wx_chat');if(saved){const h=JSON.parse(saved);if(h.length>1){chatHistory=h;h.filter(m=>m.role!=='system').forEach(m=>addMsg(m.role,m.content))}}}catch{}
+function addMsg(role,text){const w=document.getElementById('chatWin');const d=document.createElement('div');d.className='msg '+(role==='user'?'u':role==='assistant'?'a':'s');d.textContent=text;w.appendChild(d);w.scrollTop=w.scrollHeight;return d}
+function addTyping(){const w=document.getElementById('chatWin');const d=document.createElement('div');d.className='msg a';d.innerHTML='<span class="typing"><span></span><span></span><span></span></span>';w.appendChild(d);w.scrollTop=w.scrollHeight;return d}
+function clearChat(){chatHistory=[chatHistory[0]];localStorage.removeItem('wx_chat');document.getElementById('chatWin').innerHTML='<div class="msg s">تم المسح</div>';toast('🗑️ تم')}
+function exportChat(){const txt=chatHistory.filter(m=>m.role!=='system').map(m=>`${m.role}: ${m.content}`).join('\n\n');const b=new Blob([txt],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='chat.txt';a.click()}
+
+async function sendChat(){
+  if(!hasKey()){openSettings();return}
+  if(getCount()>=LIMIT){addMsg('system','⛔');return}
+  const input=document.getElementById('chatInput');
+  const btn=document.getElementById('sendBtn');
+  const text=input.value.trim();
+  if(!text)return;
+  if(!rateOk()){addMsg('system','⏳');return}
+  input.value='';btn.disabled=true;input.disabled=true;
+  addMsg('user',text);
+  chatHistory.push({role:'user',content:text});
+  incCount();
+  const ty=addTyping();
+  try{
+    const r1=await fetch(API,{method:'POST',headers:{'Authorization':`Bearer ${getKey()}`,'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:800,messages:chatHistory,tools:[weatherTool],tool_choice:'auto'})});
+    if(!r1.ok)throw new Error('خطأ '+r1.status);
+    const d1=await r1.json();
+    const msg=d1.choices?.[0]?.message;
+    if(!msg)throw new Error('استجابة غير صالحة');
+    if(msg.tool_calls?.length){
+      chatHistory.push(msg);
+      for(const call of msg.tool_calls){
+        const args=JSON.parse(call.function.arguments||'{}');
+        let tr;
+        try{const w=await fetchWeather(args.location);tr=w;renderWeather(w);pushHist(args.location);localStorage.setItem('wx_last',args.location)}catch(e){tr={error:e.message}}
+        chatHistory.push({role:'tool',tool_call_id:call.id,content:JSON.stringify(tr)});
+      }
+      const r2=await fetch(API,{method:'POST',headers:{'Authorization':`Bearer ${getKey()}`,'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:800,messages:chatHistory})});
+      const d2=await r2.json();
+      const fm=d2.choices?.[0]?.message;
+      ty.remove();
+      const reply=fm?.content||'...';
+      addMsg('assistant',reply);
+      chatHistory.push({role:'assistant',content:reply});
+    }else{
+      ty.remove();
+      const reply=msg.content||'...';
+      addMsg('assistant',reply);
+      chatHistory.push({role:'assistant',content:reply});
+    }
+    if(chatHistory.length>40)chatHistory=[chatHistory[0],...chatHistory.slice(-38)];
+    try{localStorage.setItem('wx_chat',JSON.stringify(chatHistory))}catch{}
+  }catch(err){ty.remove();addMsg('system','❌ '+err.message)}
+  finally{btn.disabled=false;input.disabled=false;input.focus()}
+}
+
+/* ===== التنقل السفلي ===== */
+function scrollToId(id){
+  const el=document.getElementById(id);if(!el)return;
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  document.querySelectorAll('.mbar button').forEach(b=>b.classList.remove('on'));
+  const map={'micBtn':'nav-mic','callBtn':'nav-call','cityInput':'nav-weather','browserUrl':'nav-browser','hijri':'nav-islam','tvPlayer':'nav-tv','chatWin':'nav-chat'};
+  const n=document.getElementById(map[id]);if(n)n.classList.add('on');
+}
+
+/* ===== Init ===== */
+document.addEventListener('DOMContentLoaded',()=>{
+  renderChips();
+  document.getElementById('modelSelect').value=MODEL;
+  document.getElementById('unitSelect').value=UNIT;
+  const savedVoiceIndex=localStorage.getItem('wx_voice_index');
+  const savedVoiceCustom=localStorage.getItem('wx_voice_custom');
+  if(savedVoiceCustom&&document.getElementById('customVoiceId')) document.getElementById('customVoiceId').value=savedVoiceCustom;
+  document.getElementById('cityInput').addEventListener('keypress',e=>{if(e.key==='Enter')askAI()});
+  document.getElementById('chatInput').addEventListener('keypress',e=>{if(e.key==='Enter')sendChat()});
+  document.getElementById('imagePrompt').addEventListener('keypress',e=>{if(e.key==='Enter')generateImage()});
+  document.getElementById('browserUrl').addEventListener('keypress',e=>{if(e.key==='Enter')browserGo()});
+  document.getElementById('customVoiceId').addEventListener('input',()=>{
+    if(document.getElementById('customVoiceId').value.trim()){
+      document.getElementById('voiceSelect').value='';
+      localStorage.setItem('wx_voice_custom',document.getElementById('customVoiceId').value.trim());
+    }else{
+      localStorage.removeItem('wx_voice_custom');
+    }
+  });
+  const params=new URLSearchParams(location.search);
+  const c=params.get('city');
+  if(c){document.getElementById('cityInput').value=c;setTimeout(askAI,500)}
+  else{const last=localStorage.getItem('wx_last');if(last&&hasKey()){document.getElementById('cityInput').value=last;setTimeout(askAI,500)}}
+  initNotes();
+  renderAdhkar();
+  loadIslamic();
+  initQuran();
+  loadHadith();
+  loadCurrency();
+  loadChannels();
+  setInterval(loadIslamic,5*60*1000);
+  // تحميل قائمة الأصوات إذا كان هناك مفتاح
+  if(hasKey()) setTimeout(loadVoices,800);
+});
+</script>
+</body>
+</html>
